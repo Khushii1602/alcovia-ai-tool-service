@@ -70,3 +70,9 @@ No external notifications or AI model calls are performed.
 
 The synthetic dataset and assignment brief were provided
 by Alcovia.
+
+## Live Demo
+
+[Open Interactive Alcovia Dashboard](https://alcovia-ai-tool-service.onrender.com/dashboard)
+
+The hosted dashboard provides read-only access to synthetic student data, including roadmaps, sessions, progress, FAQ search and an interactive API explorer.
