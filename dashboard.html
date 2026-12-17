@@ -1,0 +1,1762 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcovia | Assistant Dashboard</title>
+
+<style>
+
+:root {
+    --background: #f4f6f8;
+    --white: #ffffff;
+    --sidebar: #142735;
+    --text: #182b39;
+    --muted: #5d7180;
+    --border: #e0e7ec;
+    --accent: #176b65;
+    --light: #eaf5f1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    background: var(--sidebar);
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.logo {
+    background: #3fc2af;
+    color: #142735;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand strong {
+    font-size: 21px;
+}
+
+.brand small {
+    display: block;
+    font-size: 12px;
+    color: #b1c1cd;
+}
+
+nav {
+    display: grid;
+    gap: 6px;
+}
+
+.nav-button {
+    background: transparent;
+    border: none;
+    color: #b1c1cd;
+    padding: 13px;
+    border-radius: 8px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    color: white;
+    background: #294653;
+}
+
+.nav-button.active {
+    box-shadow: inset 3px 0 #3fc2af;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #b1c1cd;
+    font-size: 13px;
+    padding-top: 24px;
+    line-height: 1.7;
+}
+
+.sidebar-footer a {
+    color: #c5f5e9;
+}
+
+/* Main */
+
+main {
+    min-width: 0;
+    padding: 32px 36px;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0;
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kicker {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: white;
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: orange;
+    border-radius: 50%;
+}
+
+.online .dot {
+    background: #25a473;
+}
+
+.offline .dot {
+    background: #c73a49;
+}
+
+.notice {
+    background: var(--light);
+    border: 1px solid #cde7dd;
+    color: #285b50;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+section[hidden] {
+    display: none !important;
+}
+
+.hero {
+    background: linear-gradient(112deg,#163e43,#237d71);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+}
+
+.hero .kicker {
+    color: #a4eadc;
+}
+
+.hero h2 {
+    font-size: 29px;
+    margin: 6px 0 10px;
+}
+
+.hero p {
+    margin-bottom: 0;
+    color: #d7f0eb;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(32,55,70,0.06);
+    min-width: 0;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 750;
+    margin: 8px 0;
+}
+
+.stat-detail {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.stack {
+    display: grid;
+    gap: 16px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.section-header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.row:last-child {
+    border-bottom: 0;
+}
+
+.row strong,
+.row small {
+    display: block;
+}
+
+.row small {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e9eef1;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 12px 0 16px;
+}
+
+.progress-bar span {
+    height: 100%;
+    display: block;
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: #eef2f5;
+    color: #526675;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge.done,
+.badge.completed {
+    background: #e2f4e9;
+    color: #17683f;
+}
+
+.badge.in-progress,
+.badge.scheduled {
+    background: #e1efff;
+    color: #235f9c;
+}
+
+.badge.cancelled {
+    background: #fbe9eb;
+    color: #9e3746;
+}
+
+/* Buttons and forms */
+
+.btn {
+    background: var(--accent);
+    color: white;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.btn.secondary {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+}
+
+.filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filters button {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: white;
+    border-radius: 8px;
+}
+
+.filters button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+input, textarea, select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #cfdce2;
+    border-radius: 8px;
+    padding: 12px;
+    background: white;
+    color: var(--text);
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 250px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+pre {
+    background: #142735;
+    color: #d8eee9;
+    border-radius: 9px;
+    padding: 16px;
+    min-height: 250px;
+    max-height: 450px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+td, th {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f8fafb;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 115px minmax(0,1fr);
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.timeline-date {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.timeline-item p {
+    margin: 0;
+}
+
+.error {
+    background: #fff0ef;
+    color: #a32932;
+    border: 1px solid #f1c8cb;
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 15px 0;
+}
+
+.footer {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@media(max-width:1050px) {
+
+    .cards {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:760px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 15px;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    nav {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .nav-button {
+        white-space: nowrap;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    main {
+        padding: 20px 16px;
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card, .panel {
+        padding: 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">A</div>
+            <div>
+                <strong>Alcovia</strong>
+                <small>Assistant Tool Service</small>
+            </div>
+        </div>
+
+        <nav>
+
+            <button class="nav-button active"
+                    data-page="overview">
+                Overview
+            </button>
+
+            <button class="nav-button"
+                    data-page="roadmap">
+                Roadmap
+            </button>
+
+            <button class="nav-button"
+                    data-page="sessions">
+                Sessions
+            </button>
+
+            <button class="nav-button"
+                    data-page="progress">
+                Progress
+            </button>
+
+            <button class="nav-button"
+                    data-page="faq">
+                FAQ Search
+            </button>
+
+            <button class="nav-button"
+                    data-page="explorer">
+                API Explorer
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            Read-only demonstration<br>
+            Parent P001 · Synthetic data<br><br>
+
+            <a href="https://github.com/Khushii1602/alcovia-ai-tool-service"
+               target="_blank"
+               rel="noopener">
+                View GitHub Repository
+            </a>
+        </div>
+
+    </aside>
+
+    <main>
+
+        <header class="topbar">
+
+            <div>
+                <p class="kicker">
+                    Alcovia · Internal Systems
+                </p>
+                <h1 id="pageTitle">Overview</h1>
+            </div>
+
+            <div class="status" id="status">
+                <span class="dot"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+
+        </header>
+
+        <div class="notice">
+            <strong>Public read-only demo.</strong>
+            Synthetic student records are displayed through
+            the authorized parent account. The full action
+            tools are available in the GitHub repository.
+        </div>
+
+        <section id="overview">
+
+            <div class="hero">
+                <p class="kicker">Student Overview</p>
+                <h2 id="studentName">Loading student...</h2>
+                <p id="studentMeta">Retrieving records</p>
+            </div>
+
+            <div class="cards" id="stats"></div>
+
+            <div class="two-column">
+
+                <div class="panel">
+
+                    <div class="section-header">
+                        <h3>Roadmap at a Glance</h3>
+
+                        <button class="btn secondary"
+                                data-go="roadmap">
+                            View Roadmap
+                        </button>
+                    </div>
+
+                    <div id="overviewGoals">Loading...</div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="section-header">
+
+                        <h3>Upcoming Sessions</h3>
+
+                        <button class="btn secondary"
+                                data-go="sessions">
+                            View Sessions
+                        </button>
+
+                    </div>
+
+                    <div id="overviewSessions">Loading...</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="roadmap" hidden>
+
+            <div class="section-header">
+                <div>
+                    <h2>Personal Roadmap</h2>
+                    <p>Goals, milestones and completion status.</p>
+                </div>
+            </div>
+
+            <div id="roadmapContent" class="stack">
+                Loading...
+            </div>
+
+        </section>
+
+
+        <section id="sessions" hidden>
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Session Schedule</h2>
+                    <p>View authorized mentor sessions.</p>
+                </div>
+
+                <div class="filters">
+
+                    <button class="active"
+                            data-filter="upcoming">
+                        Upcoming
+                    </button>
+
+                    <button data-filter="past">
+                        Past
+                    </button>
+
+                    <button data-filter="all">
+                        All Sessions
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="panel table-wrap"
+                 id="sessionContent">
+                Loading...
+            </div>
+
+        </section>
+
+
+        <section id="progress" hidden>
+
+            <div class="section-header">
+                <div>
+                    <h2>Progress Timeline</h2>
+                    <p>Recorded updates, newest first.</p>
+                </div>
+            </div>
+
+            <div class="panel" id="progressContent">
+                Loading...
+            </div>
+
+        </section>
+
+
+        <section id="faq" hidden>
+
+            <div class="section-header">
+                <div>
+                    <h2>Programme Knowledge Base</h2>
+                    <p>Search for current programme policies.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <form id="faqForm" class="form-row">
+
+                    <input id="faqQuery"
+                           aria-label="FAQ question"
+                           value="How long is a mentor session?"
+                           required>
+
+                    <button class="btn" type="submit">
+                        Search
+                    </button>
+
+                </form>
+
+                <div class="filters"
+                     style="margin-bottom:18px">
+
+                    <button data-query="How do I reschedule a session?">
+                        Rescheduling
+                    </button>
+
+                    <button data-query="What is the refund policy?">
+                        Refund Policy
+                    </button>
+
+                    <button data-query="When are workshops held?">
+                        Workshops
+                    </button>
+
+                </div>
+
+                <div id="faqResults"
+                     class="stack"
+                     aria-live="polite"></div>
+
+            </div>
+
+        </section>
+
+
+        <section id="explorer" hidden>
+
+            <div class="section-header">
+                <div>
+                    <h2>Interactive API Explorer</h2>
+                    <p>Inspect live requests and JSON responses.</p>
+                </div>
+            </div>
+
+            <div class="two-column">
+
+                <div class="panel">
+
+                    <strong>Select Tool</strong>
+
+                    <select id="toolSelect"
+                            style="margin:10px 0 15px">
+                    </select>
+
+                    <p class="muted" id="toolDescription"></p>
+
+                    <strong>Request JSON</strong>
+
+                    <textarea id="requestBody"
+                              aria-label="Request JSON"
+                              spellcheck="false"></textarea>
+
+                    <div class="form-row"
+                         style="margin-top:12px">
+
+                        <button class="btn" id="runRequest">
+                            Run Request
+                        </button>
+
+                        <button class="btn secondary"
+                                id="resetExample">
+                            Reset Example
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>Response JSON</h3>
+
+                    <p class="muted" id="responseMeta">
+                        Run a request to inspect the result.
+                    </p>
+
+                    <pre id="responseBody">{}</pre>
+
+                </div>
+
+            </div>
+
+            <div class="panel" style="margin-top:18px">
+
+                <h3>Protected Actions</h3>
+
+                <p class="muted">
+                    Rescheduling, escalation, feedback and reset
+                    are disabled in this public demonstration.
+                    The full implementation is available on GitHub.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Alcovia synthetic dataset · No real-world actions are sent.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+"use strict";
+
+const identity = {
+    caller_id: "P001",
+    role: "parent"
+};
+
+const state = {
+    student: null,
+    roadmap: null,
+    upcoming: [],
+    entries: [],
+    tools: [],
+    page: "overview",
+    sessionFilter: "upcoming"
+};
+
+const $ = id => document.getElementById(id);
+
+
+function el(tag, className, text) {
+
+    const node = document.createElement(tag);
+
+    if (className) node.className = className;
+
+    if (text !== undefined) {
+        node.textContent = String(text);
+    }
+
+    return node;
+}
+
+
+function clear(id) {
+
+    $(id).replaceChildren();
+
+    return $(id);
+}
+
+
+function message(id, text, error = false) {
+
+    clear(id).append(
+        el(
+            "div",
+            error ? "error" : "empty",
+            text
+        )
+    );
+}
+
+
+function badge(status) {
+
+    return el(
+        "span",
+        "badge " + String(status).replaceAll("_", "-"),
+        String(status).replaceAll("_", " ")
+    );
+}
+
+
+function formatDate(value) {
+
+    if (!value) return "Not recorded";
+
+    if (!value.includes("T")) return value;
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return value;
+
+    return new Intl.DateTimeFormat(
+        "en-IN",
+        {
+            dateStyle: "medium",
+            timeStyle: "short",
+            timeZone: "Asia/Kolkata"
+        }
+    ).format(date) + " IST";
+}
+
+
+function progressBar(done, total) {
+
+    const bar = el("div", "progress-bar");
+
+    const fill = el("span");
+
+    fill.style.width =
+        (total ? Math.round(done * 100 / total) : 0) + "%";
+
+    bar.append(fill);
+
+    return bar;
+}
+
+
+// API CLIENT
+
+async function call(tool, args = {}, body = undefined) {
+
+    const response = await fetch(
+        "/tools/" + encodeURIComponent(tool),
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+
+            body: JSON.stringify(
+                body === undefined
+                    ? {...identity, args}
+                    : body
+            )
+        }
+    );
+
+    return {
+        status: response.status,
+        body: await response.json()
+    };
+}
+
+
+async function get(tool, args = {}) {
+
+    const result = await call(tool, args);
+
+    if (!result.body.ok) {
+
+        throw new Error(
+            result.body.error?.message || "Request failed"
+        );
+    }
+
+    return result.body.data;
+}
+
+
+function setStatus(online) {
+
+    $("status").className = online
+        ? "status online"
+        : "status offline";
+
+    $("statusText").textContent = online
+        ? "API Online"
+        : "API Unavailable";
+}
+
+
+// NAVIGATION
+
+function navigate(page) {
+
+    state.page = page;
+
+    document.querySelectorAll("main section")
+        .forEach(section => {
+
+            section.hidden = section.id !== page;
+        });
+
+    document.querySelectorAll("[data-page]")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.page === page
+            );
+        });
+
+    const titles = {
+        overview: "Overview",
+        roadmap: "Roadmap",
+        sessions: "Sessions",
+        progress: "Progress",
+        faq: "FAQ Search",
+        explorer: "API Explorer"
+    };
+
+    $("pageTitle").textContent = titles[page];
+
+    if (page === "sessions") {
+
+        loadSessions(state.sessionFilter);
+    }
+
+    if (
+        page === "faq" &&
+        !$("faqResults").childElementCount
+    ) {
+
+        searchFAQ();
+    }
+}
+
+
+document.querySelectorAll("[data-page], [data-go]")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            navigate(
+                button.dataset.page || button.dataset.go
+            );
+        });
+    });
+
+
+// STAT CARDS
+
+function stat(label, value, description) {
+
+    const card = el("div", "card");
+
+    card.append(
+        el("div", "stat-label", label),
+        el("div", "stat-value", value),
+        el("div", "stat-detail", description)
+    );
+
+    return card;
+}
+
+
+// OVERVIEW
+
+function renderOverview() {
+
+    const goals = state.roadmap.goals;
+
+    const milestones = goals.flatMap(
+        goal => goal.milestones
+    );
+
+    const done = milestones.filter(
+        m => m.status === "done"
+    ).length;
+
+    $("studentName").textContent = state.student.name;
+
+    $("studentMeta").textContent =
+        "Grade " + state.student.grade +
+        " | " + state.student.student_id +
+        " | Coach " + state.student.coach_id;
+
+    clear("stats").append(
+
+        stat(
+            "Roadmap Goals",
+            goals.length,
+            "Recorded goals"
+        ),
+
+        stat(
+            "Milestones Completed",
+            done + "/" + milestones.length,
+            "Recorded completion"
+        ),
+
+        stat(
+            "Upcoming Sessions",
+            state.upcoming.length,
+            "Scheduled sessions"
+        ),
+
+        stat(
+            "Progress Entries",
+            state.entries.length,
+            "Recorded updates"
+        )
+    );
+
+    const goalHost = clear("overviewGoals");
+
+    goals.forEach(goal => {
+
+        const completed = goal.milestones.filter(
+            m => m.status === "done"
+        ).length;
+
+        const row = el("div", "row");
+
+        row.append(
+
+            el("strong", "", goal.title),
+
+            el(
+                "small",
+                "",
+                completed + "/" + goal.milestones.length
+                + " completed"
+            )
+        );
+
+        goalHost.append(
+            row,
+            progressBar(
+                completed,
+                goal.milestones.length
+            )
+        );
+    });
+
+    const sessionHost = clear("overviewSessions");
+
+    if (!state.upcoming.length) {
+
+        sessionHost.append(
+            el("div", "empty", "No upcoming sessions.")
+        );
+    }
+
+    state.upcoming.slice(0, 3).forEach(session => {
+
+        const row = el("div", "row");
+
+        const details = el("div");
+
+        details.append(
+
+            el("strong", "", session.mentor_name),
+
+            el(
+                "small",
+                "",
+                formatDate(session.start)
+                + " | " + session.duration_min + " min"
+            )
+        );
+
+        row.append(details, badge(session.status));
+
+        sessionHost.append(row);
+    });
+}
+
+
+// ROADMAP
+
+function renderRoadmap() {
+
+    const host = clear("roadmapContent");
+
+    state.roadmap.goals.forEach(goal => {
+
+        const card = el("div", "card");
+
+        const done = goal.milestones.filter(
+            m => m.status === "done"
+        ).length;
+
+        card.append(
+
+            el("h3", "", goal.title),
+
+            el(
+                "p",
+                "muted",
+                done + "/" + goal.milestones.length
+                + " milestones completed"
+            ),
+
+            progressBar(done, goal.milestones.length)
+        );
+
+        goal.milestones.forEach(m => {
+
+            const row = el("div", "row");
+
+            const detail = el("div");
+
+            detail.append(
+
+                el("strong", "", m.title),
+
+                el(
+                    "small",
+                    "",
+                    "Due " + formatDate(m.due_date)
+                )
+            );
+
+            row.append(detail, badge(m.status));
+
+            card.append(row);
+        });
+
+        host.append(card);
+    });
+}
+
+
+// SESSIONS
+
+let sessionRequest = 0;
+
+async function loadSessions(filter) {
+
+    state.sessionFilter = filter;
+
+    const version = ++sessionRequest;
+
+    document.querySelectorAll("[data-filter]")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.filter === filter
+            );
+        });
+
+    message("sessionContent", "Loading sessions...");
+
+    if (!state.student) return;
+
+    try {
+
+        const args = {
+            student_id: state.student.student_id
+        };
+
+        if (filter !== "all") {
+            args.status = filter;
+        }
+
+        const data = await get(
+            "list_sessions",
+            args
+        );
+
+        if (version !== sessionRequest) return;
+
+        const host = clear("sessionContent");
+
+        if (!data.sessions.length) {
+
+            host.append(
+                el("div", "empty", "No matching sessions.")
+            );
+
+            return;
+        }
+
+        const table = el("table");
+
+        const thead = el("thead");
+
+        const headers = el("tr");
+
+        [
+            "Session",
+            "Mentor",
+            "Start (IST)",
+            "Duration",
+            "Status",
+            "Summary"
+        ].forEach(value => {
+
+            headers.append(el("th", "", value));
+        });
+
+        thead.append(headers);
+
+        table.append(thead);
+
+        const tbody = el("tbody");
+
+        data.sessions.forEach(session => {
+
+            const row = el("tr");
+
+            [
+                session.session_id,
+                session.mentor_name,
+                formatDate(session.start),
+                session.duration_min + " min"
+            ].forEach(value => {
+
+                row.append(el("td", "", value));
+            });
+
+            const status = el("td");
+
+            status.append(badge(session.status));
+
+            row.append(
+                status,
+                el("td", "", session.summary || "-")
+            );
+
+            tbody.append(row);
+        });
+
+        table.append(tbody);
+
+        host.append(table);
+
+    } catch (error) {
+
+        if (version === sessionRequest) {
+
+            message(
+                "sessionContent",
+                error.message,
+                true
+            );
+        }
+    }
+}
+
+
+document.querySelectorAll("[data-filter]")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            loadSessions(button.dataset.filter);
+
+        });
+    });
+
+
+// PROGRESS
+
+function renderProgress() {
+
+    const host = clear("progressContent");
+
+    if (!state.entries.length) {
+
+        host.append(
+            el("div", "empty", "No progress entries.")
+        );
+    }
+
+    [...state.entries].reverse().forEach(entry => {
+
+        const item = el("div", "timeline-item");
+
+        item.append(
+
+            el(
+                "div",
+                "timeline-date",
+                formatDate(entry.date)
+            ),
+
+            el("p", "", entry.text)
+        );
+
+        host.append(item);
+    });
+}
+
+
+// FAQ SEARCH
+
+let faqRequest = 0;
+
+async function searchFAQ() {
+
+    const query = $("faqQuery").value.trim();
+
+    if (!query) {
+
+        message(
+            "faqResults",
+            "Enter a question first.",
+            true
+        );
+
+        return;
+    }
+
+    const version = ++faqRequest;
+
+    message("faqResults", "Searching...");
+
+    try {
+
+        const data = await get(
+            "search_faqs",
+            {query}
+        );
+
+        if (version !== faqRequest) return;
+
+        const host = clear("faqResults");
+
+        if (!data.results.length) {
+
+            host.append(
+                el("div", "empty", "No matching FAQ.")
+            );
+        }
+
+        data.results.forEach(result => {
+
+            const card = el("article", "card");
+
+            card.append(
+
+                el(
+                    "span",
+                    "stat-label",
+                    result.faq_id +
+                    " | Updated " +
+                    result.updated_at
+                ),
+
+                el("h3", "", result.question),
+
+                el("p", "", result.answer)
+            );
+
+            host.append(card);
+        });
+
+    } catch (error) {
+
+        if (version === faqRequest) {
+
+            message(
+                "faqResults",
+                error.message,
+                true
+            );
+        }
+    }
+}
+
+
+$("faqForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    searchFAQ();
+});
+
+
+document.querySelectorAll("[data-query]")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            $("faqQuery").value = button.dataset.query;
+
+            searchFAQ();
+        });
+    });
+
+
+// API EXPLORER
+
+const examples = {
+
+    list_students: {},
+
+    get_roadmap: {
+        student_id: "ST001"
+    },
+
+    list_sessions: {
+        student_id: "ST001",
+        status: "upcoming"
+    },
+
+    get_progress: {
+        student_id: "ST001"
+    },
+
+    search_faqs: {
+        query: "How long is a mentor session?"
+    }
+};
+
+
+function resetExplorer() {
+
+    const name = $("toolSelect").value;
+
+    $("requestBody").value = JSON.stringify(
+        {
+            ...identity,
+            args: examples[name] || {}
+        },
+        null,
+        2
+    );
+
+    $("toolDescription").textContent =
+        state.tools.find(t => t.name === name)
+        ?.description || "";
+}
+
+
+$("toolSelect").addEventListener(
+    "change",
+    resetExplorer
+);
+
+$("resetExample").addEventListener(
+    "click",
+    resetExplorer
+);
+
+
+$("runRequest").addEventListener("click", async () => {
+
+    const button = $("runRequest");
+
+    let body;
+
+    try {
+
+        body = JSON.parse(
+            $("requestBody").value
+        );
+
+    } catch (error) {
+
+        $("responseMeta").textContent = "Invalid JSON";
+
+        $("responseBody").textContent = error.message;
+
+        return;
+    }
+
+    button.disabled = true;
+
+    $("responseMeta").textContent =
+        "Request in progress...";
+
+    $("responseBody").textContent = "";
+
+    const start = performance.now();
+
+    try {
+
+        const result = await call(
+            $("toolSelect").value,
+            {},
+            body
+        );
+
+        $("responseMeta").textContent =
+            "HTTP " + result.status +
+            " | " +
+            Math.round(performance.now() - start) +
+            " ms | " +
+            (result.body.ok ? "Success" : "Refused");
+
+        $("responseBody").textContent =
+            JSON.stringify(result.body, null, 2);
+
+    } catch (error) {
+
+        $("responseMeta").textContent = "Network Error";
+
+        $("responseBody").textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+    }
+});
+
+
+// INITIALIZE
+
+async function initialize() {
+
+    try {
+
+        const health = await fetch("/healthz")
+            .then(response => response.json());
+
+        setStatus(health.ok === true);
+
+        const [students, catalogue] = await Promise.all([
+
+            get("list_students"),
+
+            fetch("/tools")
+                .then(response => response.json())
+        ]);
+
+        state.student = students.students[0];
+
+        if (!state.student) {
+
+            throw new Error(
+                "No authorized student found."
+            );
+        }
+
+        state.tools = catalogue.tools;
+
+        state.tools.forEach(tool => {
+
+            const option = el("option", "", tool.name);
+
+            option.value = tool.name;
+
+            $("toolSelect").append(option);
+        });
+
+        resetExplorer();
+
+        const student_id = state.student.student_id;
+
+        const [roadmap, sessions, progress] =
+            await Promise.all([
+
+                get(
+                    "get_roadmap",
+                    {student_id}
+                ),
+
+                get(
+                    "list_sessions",
+                    {
+                        student_id,
+                        status: "upcoming"
+                    }
+                ),
+
+                get(
+                    "get_progress",
+                    {student_id}
+                )
+            ]);
+
+        state.roadmap = roadmap;
+
+        state.upcoming = sessions.sessions;
+
+        state.entries = progress.entries;
+
+        renderOverview();
+
+        renderRoadmap();
+
+        renderProgress();
+
+        if (state.page === "sessions") {
+
+            loadSessions(state.sessionFilter);
+        }
+
+    } catch (error) {
+
+        setStatus(false);
+
+        $("studentName").textContent =
+            "Could not load demo";
+
+        $("studentMeta").textContent =
+            error.message;
+
+        message(
+            "overviewGoals",
+            "Refresh the page to try again.",
+            true
+        );
+
+        message(
+            "overviewSessions",
+            "The server may be waking up.",
+            true
+        );
+    }
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>

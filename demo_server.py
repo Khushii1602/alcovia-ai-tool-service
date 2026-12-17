@@ -79,8 +79,23 @@ def make_demo_server(host, port, log_path):
 
             self.end_headers()
 
-            self.wfile.write(payload)
+            if self.command != "HEAD":
+                self.wfile.write(payload)
 
+
+        def send_dashboard(self):
+            payload = (ROOT / "dashboard.html").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+
+            if self.command != "HEAD":
+                self.wfile.write(payload)
+
+        def do_HEAD(self):
+            self.do_GET()
 
         def do_GET(self):
 
@@ -92,7 +107,13 @@ def make_demo_server(host, port, log_path):
                     "ok": True
                 })
 
-            elif path == "/":
+            elif path == "/dashboard" or (
+                path == "/" and "text/html" in self.headers.get("Accept", "")
+            ):
+
+                self.send_dashboard()
+
+            elif path in ("/", "/api-info"):
 
                 self.send_json({
 
